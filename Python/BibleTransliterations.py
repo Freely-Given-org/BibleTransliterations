@@ -18,10 +18,12 @@ CHANGELOG:
     2023-03-23 Not sure why unicodedata.name(LF) fails, but catch it now
     2025-06-27 Make less verbose
     2026-01-13 Fix 'אֱלוֹהַּ' ʼₑlōha should be ʼₑlōah
+    2026-10-28 Disambiguate attested qamats qatan words and ignore accents before table matching
 """
 from gettext import gettext as _
 from pathlib import Path
 import logging
+import re
 from csv import  DictReader
 import unicodedata
 
@@ -41,10 +43,56 @@ DEBUGGING_THIS_MODULE = False
 
 
 hebrew_tsv_rows = greek_tsv_rows = None
+hebrew_qamats_qatan_words = {}
+
+# Keep lexical disambiguation within Hebrew words, including pointed words in
+# HTML, compounds, and replacement fields such as עָתְנִיאֵל/(Othniel).
+_HEBREW_WORD = re.compile(r'[א-ת][\u0591-\u05bd\u05bf-\u05c2\u05c4-\u05c5\u05c7א-ת\u2060]*')
+
+
+def _hebrew_word_key(word: str) -> str:
+    """Ignore accents/meteg and point ordering for lexical lookup only."""
+    result, points = [], []
+    for char in word:
+        if 'א' <= char <= 'ת':
+            result.extend(sorted(points))
+            points.clear()
+            result.append(char)
+        elif char in 'ְֱֲֳִֵֶַָׇֹֺֻּׁׂ':
+            points.append('ָ' if char == 'ׇ' else char)
+    result.extend(sorted(points))
+    return ''.join(result)
+
+
+def _mark_hebrew_qamats_qatan(text: str) -> str:
+    """Mark only attested short-o vowels; unlisted ambiguous words keep ā.
+
+    Qamats followed by shewa is NOT sufficient evidence: e.g. Darius has
+    a long a. The shared lexicon gives zero-based qamats occurrences, so
+    neither other vowels nor the original accents/word joiners are changed.
+    """
+    def mark_word(match):
+        word = match.group()
+        if 'ָ' not in word:
+            return word
+        short_vowels = hebrew_qamats_qatan_words.get(_hebrew_word_key(word), ())
+        if not short_vowels:
+            return word
+        result, qamats_index = [], 0
+        for char in word:
+            if char in 'ָׇ':
+                if qamats_index in short_vowels:
+                    char = 'ׇ'
+                qamats_index += 1
+            result.append(char)
+        return ''.join(result)
+    return _HEBREW_WORD.sub(mark_word, text)
+
+
 def load_transliteration_table(which) -> bool:
     """
     """
-    global hebrew_tsv_rows, greek_tsv_rows
+    global hebrew_tsv_rows, greek_tsv_rows, hebrew_qamats_qatan_words
     project_folderpath = Path(__file__).parent.parent # Find tables relative to this module
     with open( project_folderpath.joinpath(f'sourceTables/{which}.tsv'), 'rt', encoding='utf-8' ) as tsv_table:
         tsv_lines = tsv_table.readlines()
@@ -83,6 +131,11 @@ def load_transliteration_table(which) -> bool:
     # Must sort so the longest sequences go first
     if which=='Hebrew':
         destination = hebrew_tsv_rows = sorted(tsv_rows, key=lambda k:-len(k[source_language_code]))
+        with open(project_folderpath / 'sourceTables/HebrewQamatsQatan.tsv', encoding='utf-8') as word_table:
+            hebrew_qamats_qatan_words = {
+                row['hbo']: tuple(int(index) for index in row['qamats'].split(','))
+                for row in DictReader(word_table, delimiter='\t')
+            }
     else: destination = greek_tsv_rows = sorted(tsv_rows, key=lambda k:-len(k[source_language_code]))
     vPrint('Normal', DEBUGGING_THIS_MODULE, f"  Loaded {len(destination):,} '{which}' transliteration data rows.")
     return True
@@ -126,7 +179,11 @@ def transliterate_Hebrew(input:str, capitalise_hebrew=False) -> str:
     # print( f"({len(hebrewInput)}) {hebrewInput=} {first_Hebrew_index=} {past_Hebrew_index=}")
 
     # Transliterate Hebrew letters to English
-    transliteratedHebrewInput = hebrewInput
+    transliteratedHebrewInput = _mark_hebrew_qamats_qatan(hebrewInput)
+    # These non-phonemic marks must not interrupt multi-character mappings
+    # (e.g. hiriq + yod). Remove them before applying the character table.
+    transliteratedHebrewInput = ''.join(char for char in transliteratedHebrewInput
+                                      if not '\u0591' <= char <= '\u05af' and char != 'ֽ')
     for tsv_row in hebrew_tsv_rows:
         transliteratedHebrewInput = transliteratedHebrewInput.replace( tsv_row['hbo'], tsv_row['en'] )
 
@@ -408,47 +465,47 @@ Genesis_1 = '''Chapter 1
 6:8 וְנֹ֕חַ מָ֥צָא חֵ֖ן בְּעֵינֵ֥י יְהוָֽה׃פ
 '''
 Expected_Gen_1_result_words = ['Chapter', '1',
-                               '1', 'bərēʼshit', 'bārāʼ', 'ʼₑlohim', 'ʼēt', 'hashshāmayim', 'vəʼēt', 'hāʼāreʦ.',
-                               '2', 'vəhāʼāreʦ', 'hāyətāh', 'tohū', 'vāⱱohū', 'vəḩoshek', 'ˊal-pənēy', 'təhōm', 'vərūaḩ', 'ʼₑlohim', 'məraḩefet', 'ˊal-pənēy', 'hammāyim.',
-                               '3', 'vayyoʼmer', 'ʼₑlohim', 'yəhiy', 'ʼōr', 'vayhī-ʼōr.',
-                               '4', 'vayyarʼ', 'ʼₑlohim', 'ʼet-hāʼōr', 'kī-ţōⱱ', 'vayyaⱱdēl', 'ʼₑlohim', 'bēyn', 'hāʼōr', 'ūⱱēyn', 'haḩoshek.',
-                               '5', 'vayyiqrāʼ', 'ʼₑlohim', 'lāʼōr', 'yōm', 'vəlaḩoshek', 'qārāʼ', 'lāyəlāh', 'vayhī-ˊereⱱ', 'vayhī-ⱱoqer', 'yōm', 'ʼeḩād.', 'f',
+                               '1', 'bərēʼshīt', 'bārāʼ', 'ʼₑlohīm', 'ʼēt', 'hashshāmayim', 'vəʼēt', 'hāʼāreʦ.',
+                               '2', 'vəhāʼāreʦ', 'hāyətāh', 'tohū', 'vāⱱohū', 'vəḩoshek', 'ˊal-pənēy', 'təhōm', 'vərūaḩ', 'ʼₑlohīm', 'məraḩefet', 'ˊal-pənēy', 'hammāyim.',
+                               '3', 'vayyoʼmer', 'ʼₑlohīm', 'yəhī', 'ʼōr', 'vayhī-ʼōr.',
+                               '4', 'vayyarʼ', 'ʼₑlohīm', 'ʼet-hāʼōr', 'kī-ţōⱱ', 'vayyaⱱdēl', 'ʼₑlohīm', 'bēyn', 'hāʼōr', 'ūⱱēyn', 'haḩoshek.',
+                               '5', 'vayyiqrāʼ', 'ʼₑlohīm', 'lāʼōr', 'yōm', 'vəlaḩoshek', 'qārāʼ', 'lāyəlāh', 'vayhī-ˊereⱱ', 'vayhī-ⱱoqer', 'yōm', 'ʼeḩād.', 'f',
 
-                               '6', 'vayyoʼmer', 'ʼₑlohim', 'yəhiy', 'rāqiyˊa', 'bətōk', 'hammāyim', 'vīhiy', 'maⱱdil', 'bēyn', 'mayim', 'lāmāyim.',
-                               '7', 'vayyaˊas', 'ʼₑlohīm', 'ʼet-hārāqīˊa', 'vayyaⱱdēl', 'bēyn', 'hammayim', 'ʼₐsher', 'mittaḩat', 'lārāqiyˊa', 'ūⱱēyn', 'hammayim', 'ʼₐsher', 'mēˊal', 'lārāqiyˊa', 'vayhī-kēn.',
-                               '8', 'vayyiqrāʼ', 'ʼₑlohim', 'lārāqiyˊa', 'shāmāyim', 'vayhī-ˊereⱱ', 'vayhī-ⱱoqer', 'yōm', 'shēniy.', 'f',
+                               '6', 'vayyoʼmer', 'ʼₑlohīm', 'yəhī', 'rāqīˊa', 'bətōk', 'hammāyim', 'vīhī', 'maⱱdīl', 'bēyn', 'mayim', 'lāmāyim.',
+                               '7', 'vayyaˊas', 'ʼₑlohīm', 'ʼet-hārāqīˊa', 'vayyaⱱdēl', 'bēyn', 'hammayim', 'ʼₐsher', 'mittaḩat', 'lārāqīˊa', 'ūⱱēyn', 'hammayim', 'ʼₐsher', 'mēˊal', 'lārāqīˊa', 'vayhī-kēn.',
+                               '8', 'vayyiqrāʼ', 'ʼₑlohīm', 'lārāqīˊa', 'shāmāyim', 'vayhī-ˊereⱱ', 'vayhī-ⱱoqer', 'yōm', 'shēnī.', 'f',
 
-                               '9', 'vayyoʼmer', 'ʼₑlohim', 'yiqqāvū', 'hammayim', 'mittaḩat', 'hashshāmayim', 'ʼel-māqōm', 'ʼeḩād', 'vətērāʼeh', 'hayyabāshāh', 'vayhī-kēn.',
-                               '10', 'vayyiqrāʼ', 'ʼₑlohim', 'layyabāshāh', 'ʼereʦ', 'ūləmiqvēh', 'hammayim', 'qārāʼ', 'yammim', 'vayyarʼ', 'ʼₑlohim', 'kī-ţōⱱ.',
-                               '11', 'vayyoʼmer', 'ʼₑlohim', 'tadshēʼ', 'hāʼāreʦ', 'desheʼ', 'ˊēseⱱ', 'mazriyˊa', 'zeraˊ', 'ˊēʦ', 'pəriy', 'ˊoseh', 'pərī', 'ləmīnō', 'ʼₐsher', 'zarˊō-ⱱō', 'ˊal-hāʼāreʦ', 'vayhī-kēn.',
-                               '12', 'vattōʦēʼ', 'hāʼāreʦ', 'desheʼ', 'ˊēseⱱ', 'mazriyˊa', 'zeraˊ', 'ləmīnēhū', 'vəˊēʦ', 'ˊoseh-pəriy', '', 'ʼₐsher', 'zarˊō-ⱱō', 'ləmīnēhū', 'vayyarʼ', 'ʼₑlohim', 'kī-ţōⱱ.',
-                               '13', 'vayhī-ˊereⱱ', 'vayhī-ⱱoqer', 'yōm', 'shəlīshiy.', 'f',
+                               '9', 'vayyoʼmer', 'ʼₑlohīm', 'yiqqāvū', 'hammayim', 'mittaḩat', 'hashshāmayim', 'ʼel-māqōm', 'ʼeḩād', 'vətērāʼeh', 'hayyabāshāh', 'vayhī-kēn.',
+                               '10', 'vayyiqrāʼ', 'ʼₑlohīm', 'layyabāshāh', 'ʼereʦ', 'ūləmiqvēh', 'hammayim', 'qārāʼ', 'yammīm', 'vayyarʼ', 'ʼₑlohīm', 'kī-ţōⱱ.',
+                               '11', 'vayyoʼmer', 'ʼₑlohīm', 'tadshēʼ', 'hāʼāreʦ', 'desheʼ', 'ˊēseⱱ', 'mazrīˊa', 'zeraˊ', 'ˊēʦ', 'pərī', 'ˊoseh', 'pərī', 'ləmīnō', 'ʼₐsher', 'zarˊō-ⱱō', 'ˊal-hāʼāreʦ', 'vayhī-kēn.',
+                               '12', 'vattōʦēʼ', 'hāʼāreʦ', 'desheʼ', 'ˊēseⱱ', 'mazrīˊa', 'zeraˊ', 'ləmīnēhū', 'vəˊēʦ', 'ˊoseh-pərī', '', 'ʼₐsher', 'zarˊō-ⱱō', 'ləmīnēhū', 'vayyarʼ', 'ʼₑlohīm', 'kī-ţōⱱ.',
+                               '13', 'vayhī-ˊereⱱ', 'vayhī-ⱱoqer', 'yōm', 'shəlīshī.', 'f',
 
-                               '14', 'vayyoʼmer', 'ʼₑlohim', 'yəhiy', 'məʼorot', 'birqiyˊa', 'hashshāmayim', 'ləhaⱱdil', 'bēyn', 'hayyōm', 'ūⱱēyn', 'hallāyəlāh', 'vəhāyū', 'ləʼotot', 'ūləmōˊₐdim', 'ūləyāmim', 'vəshānim.',
-                               '15', 'vəhāyū', 'limʼōrot', 'birqiyˊa', 'hashshāmayim', 'ləhāʼir', 'ˊal-hāʼāreʦ', 'vayhī-kēn.',
-                               '16', 'vayyaˊas', 'ʼₑlohim', 'ʼet-shənēy', 'hamməʼorot', 'haggədolim', 'ʼet-hammāʼōr', 'haggādol', 'ləmemshelet', 'hayyōm',
-                                        'vəʼet-hammāʼōr', 'haqqāţon', 'ləmemshelet', 'hallaylāh', 'vəʼēt', 'hakkōkāⱱim.',
-                               '17', 'vayyittēn', 'ʼotām', 'ʼₑlohim', 'birqiyˊa', 'hashshāmāyim', 'ləhāʼir', 'ˊal-hāʼāreʦ.',
-                               '18', 'vəlimshol', 'bayyōm', 'ūⱱallaylāh', 'ūlₐhaⱱdil', 'bēyn', 'hāʼōr', 'ūⱱēyn', 'haḩoshek', 'vayyarʼ', 'ʼₑlohim', 'kī-ţōⱱ.',
-                               '19', 'vayhī-ˊereⱱ', 'vayhī-ⱱoqer', 'yōm', 'rəⱱīˊiy.', 'f',
+                               '14', 'vayyoʼmer', 'ʼₑlohīm', 'yəhī', 'məʼorot', 'birqīˊa', 'hashshāmayim', 'ləhaⱱdīl', 'bēyn', 'hayyōm', 'ūⱱēyn', 'hallāyəlāh', 'vəhāyū', 'ləʼotot', 'ūləmōˊₐdīm', 'ūləyāmīm', 'vəshānīm.',
+                               '15', 'vəhāyū', 'limʼōrot', 'birqīˊa', 'hashshāmayim', 'ləhāʼīr', 'ˊal-hāʼāreʦ', 'vayhī-kēn.',
+                               '16', 'vayyaˊas', 'ʼₑlohīm', 'ʼet-shənēy', 'hamməʼorot', 'haggədolīm', 'ʼet-hammāʼōr', 'haggādol', 'ləmemshelet', 'hayyōm',
+                                        'vəʼet-hammāʼōr', 'haqqāţon', 'ləmemshelet', 'hallaylāh', 'vəʼēt', 'hakkōkāⱱīm.',
+                               '17', 'vayyittēn', 'ʼotām', 'ʼₑlohīm', 'birqīˊa', 'hashshāmāyim', 'ləhāʼīr', 'ˊal-hāʼāreʦ.',
+                               '18', 'vəlimshol', 'bayyōm', 'ūⱱallaylāh', 'ūlₐhaⱱdīl', 'bēyn', 'hāʼōr', 'ūⱱēyn', 'haḩoshek', 'vayyarʼ', 'ʼₑlohīm', 'kī-ţōⱱ.',
+                               '19', 'vayhī-ˊereⱱ', 'vayhī-ⱱoqer', 'yōm', 'rəⱱīˊī.', 'f',
 
-                               '20', 'vayyoʼmer', 'ʼₑlohim', 'yishrəʦū', 'hammayim', 'shereʦ', 'nefesh', 'ḩayyāh', 'vəˊōf', 'yəˊōfēf', 'ˊal-hāʼāreʦ', 'ˊal-pənēy', 'rəqiyˊa', 'hashshāmāyim.',
-                               '21', 'vayyiⱱrāʼ', 'ʼₑlohim', 'ʼet-hattannīnim', 'haggədolim',
-                                        'vəʼēt', 'kāl-nefesh', 'haḩayyāh', 'hāromeset', 'ʼₐsher', 'shārəʦū', 'hammayim', 'ləminēhem', 'vəʼēt', 'kāl-ˊōf', 'kānāf', 'ləmīnēhū', 'vayyarʼ', 'ʼₑlohim', 'kī-ţōⱱ.',
-                               '22', 'vayⱱārek', 'ʼotām', 'ʼₑlohim', 'lēʼmor', 'pərū', 'ūrəⱱū', 'ūmilʼū', 'ʼet-hammayim', 'bayyammim', 'vəhāˊōf', 'yireⱱ', 'bāʼāreʦ.',
-                               '23', 'vayhī-ˊereⱱ', 'vayhī-ⱱoqer', 'yōm', 'ḩₐmīshiy.', 'f',
+                               '20', 'vayyoʼmer', 'ʼₑlohīm', 'yishrəʦū', 'hammayim', 'shereʦ', 'nefesh', 'ḩayyāh', 'vəˊōf', 'yəˊōfēf', 'ˊal-hāʼāreʦ', 'ˊal-pənēy', 'rəqīˊa', 'hashshāmāyim.',
+                               '21', 'vayyiⱱrāʼ', 'ʼₑlohīm', 'ʼet-hattannīnim', 'haggədolīm',
+                                        'vəʼēt', 'kol-nefesh', 'haḩayyāh', 'hāromeset', 'ʼₐsher', 'shārəʦū', 'hammayim', 'ləmīnēhem', 'vəʼēt', 'kol-ˊōf', 'kānāf', 'ləmīnēhū', 'vayyarʼ', 'ʼₑlohīm', 'kī-ţōⱱ.',
+                               '22', 'vayⱱārek', 'ʼotām', 'ʼₑlohīm', 'lēʼmor', 'pərū', 'ūrəⱱū', 'ūmilʼū', 'ʼet-hammayim', 'bayyammīm', 'vəhāˊōf', 'yireⱱ', 'bāʼāreʦ.',
+                               '23', 'vayhī-ˊereⱱ', 'vayhī-ⱱoqer', 'yōm', 'ḩₐmīshī.', 'f',
 
-                               '24', 'vayyoʼmer', 'ʼₑlohim', 'tōʦēʼ', 'hāʼāreʦ', 'nefesh', 'ḩayyāh', 'ləmīnāh', 'bəhēmāh', 'vāremes', 'vəḩaytō-ʼereʦ', 'ləmīnāh', 'vayhī-kēn.',
-                               '25', 'vayyaˊas', 'ʼₑlohīm', 'ʼet-ḩayyat', 'hāʼāreʦ', 'ləmīnāh', 'vəʼet-habhēmāh', 'ləmīnāh', 'vəʼēt', 'kāl-remes', 'hāʼₐdāmāh', 'ləmīnēhū', 'vayyarʼ', 'ʼₑlohim', 'kī-ţōⱱ.',
-                               '26', 'vayyoʼmer', 'ʼₑlohim', 'naˊₐseh', 'ʼādām', 'bəʦalmēnū', 'kidmūtēnū', 'vəyirdū', 'ⱱidgat', 'hayyām', 'ūⱱəˊōf', 'hashshāmayim', 'ūⱱabhēmāh', 'ūⱱəkāl-hāʼāreʦ', 'ūⱱəkāl-hāremes', 'hāromēs', 'ˊal-hāʼāreʦ.',
-                               '27', 'vayyiⱱrāʼ', 'ʼₑlohim', 'ʼet-hāʼādām', 'bəʦalmō', 'bəʦelem', 'ʼₑlohim', 'bārāʼ', 'ʼotō', 'zākār', 'ūnəqēⱱāh', 'bārāʼ', 'ʼotām.',
-                               '28', 'vayⱱārek', 'ʼotām', 'ʼₑlohīm', 'vayyoʼmer', 'lāhem', 'ʼₑlohim', 'pərū', 'ūrəⱱū', 'ūmilʼū', 'ʼet-hāʼāreʦ',
+                               '24', 'vayyoʼmer', 'ʼₑlohīm', 'tōʦēʼ', 'hāʼāreʦ', 'nefesh', 'ḩayyāh', 'ləmīnāh', 'bəhēmāh', 'vāremes', 'vəḩaytō-ʼereʦ', 'ləmīnāh', 'vayhī-kēn.',
+                               '25', 'vayyaˊas', 'ʼₑlohīm', 'ʼet-ḩayyat', 'hāʼāreʦ', 'ləmīnāh', 'vəʼet-habhēmāh', 'ləmīnāh', 'vəʼēt', 'kol-remes', 'hāʼₐdāmāh', 'ləmīnēhū', 'vayyarʼ', 'ʼₑlohīm', 'kī-ţōⱱ.',
+                               '26', 'vayyoʼmer', 'ʼₑlohīm', 'naˊₐseh', 'ʼādām', 'bəʦalmēnū', 'kidmūtēnū', 'vəyirdū', 'ⱱidgat', 'hayyām', 'ūⱱəˊōf', 'hashshāmayim', 'ūⱱabhēmāh', 'ūⱱəkāl-hāʼāreʦ', 'ūⱱəkāl-hāremes', 'hāromēs', 'ˊal-hāʼāreʦ.',
+                               '27', 'vayyiⱱrāʼ', 'ʼₑlohīm', 'ʼet-hāʼādām', 'bəʦalmō', 'bəʦelem', 'ʼₑlohīm', 'bārāʼ', 'ʼotō', 'zākār', 'ūnəqēⱱāh', 'bārāʼ', 'ʼotām.',
+                               '28', 'vayⱱārek', 'ʼotām', 'ʼₑlohīm', 'vayyoʼmer', 'lāhem', 'ʼₑlohīm', 'pərū', 'ūrəⱱū', 'ūmilʼū', 'ʼet-hāʼāreʦ',
                                         'vəkiⱱshuhā', 'ūrədū', 'bidgat', 'hayyām', 'ūⱱəˊōf', 'hashshāmayim', 'ūⱱəkāl-ḩayyāh', 'hāromeset', 'ˊal-hāʼāreʦ.',
-                               '29', 'vayyoʼmer', 'ʼₑlohim', 'hinnēh', 'nātattī', 'lākem', 'ʼet-kāl-ˊēseⱱ', 'zorēˊa', 'zeraˊ', 'ʼₐsher', 'ˊal-pənēy', 'kāl-hāʼāreʦ',
-                                        'vəʼet-kāl-hāˊēʦ', 'ʼₐsher-bō', 'fərī-ˊēʦ', 'zorēˊa', 'zāraˊ', 'lākem', 'yihyeh', 'ləʼākəlāh.',
-                               '30', 'ūləkāl-ḩayyat', 'hāʼāreʦ', 'ūləkāl-ˊōf', 'hashshāmayim', 'ūləkol', 'rōmēs', 'ˊal-hāʼāreʦ', 'ʼₐsher-bō', 'nefesh', 'ḩayyāh', 'ʼet-kāl-yereq', 'ˊēseⱱ', 'ləʼākəlāh', 'vayhī-kēn.',
-                               '31', 'vayyarʼ', 'ʼₑlohīm', 'ʼet-kāl-ʼₐsher', 'ˊāsāh', 'vəhinnēh-ţōⱱ', 'məʼod', 'vayhī-ˊereⱱ', 'vayhī-ⱱoqer', 'yōm', 'hashshishshiy.', 'f',
-                               '2:4', 'ʼēlleh', 'tōlədōt', 'hashshāmayim', 'vəhāʼāreʦ', 'bəhibārəʼām', 'bəyōm', 'ˊₐsōt', 'yəhvāh', 'ʼₑlohim', 'ʼereʦ', 'vəshāmāyim.',
+                               '29', 'vayyoʼmer', 'ʼₑlohīm', 'hinnēh', 'nātattī', 'lākem', 'ʼet-kol-ˊēseⱱ', 'zorēˊa', 'zeraˊ', 'ʼₐsher', 'ˊal-pənēy', 'kāl-hāʼāreʦ',
+                                        'vəʼet-kol-hāˊēʦ', 'ʼₐsher-bō', 'fərī-ˊēʦ', 'zorēˊa', 'zāraˊ', 'lākem', 'yihyeh', 'ləʼākəlāh.',
+                               '30', 'ūləkāl-ḩayyat', 'hāʼāreʦ', 'ūləkāl-ˊōf', 'hashshāmayim', 'ūləkol', 'rōmēs', 'ˊal-hāʼāreʦ', 'ʼₐsher-bō', 'nefesh', 'ḩayyāh', 'ʼet-kol-yereq', 'ˊēseⱱ', 'ləʼākəlāh', 'vayhī-kēn.',
+                               '31', 'vayyarʼ', 'ʼₑlohīm', 'ʼet-kol-ʼₐsher', 'ˊāsāh', 'vəhinnēh-ţōⱱ', 'məʼod', 'vayhī-ˊereⱱ', 'vayhī-ⱱoqer', 'yōm', 'hashshishshī.', 'f',
+                               '2:4', 'ʼēlleh', 'tōlədōt', 'hashshāmayim', 'vəhāʼāreʦ', 'bəhibārəʼām', 'bəyōm', 'ˊₐsōt', 'yəhvāh', 'ʼₑlohīm', 'ʼereʦ', 'vəshāmāyim.',
                                '6:8', 'vənoaḩ', 'māʦāʼ', 'ḩēn', 'bəˊēynēy', 'yəhvāh.◊']
 
 
@@ -535,7 +592,7 @@ def briefDemo() -> None:
     for hebWord,expectedResult in (('וְ⁠אֶל־מֹשֶׁ֨ה','vəʼel-mosheh'),
                                    ('אֶל־יְהוָ֗ה','ʼel-yəhvāh'),
                                    ('וְ⁠אַהֲרֹן֙','vəʼahₐron'),
-                                   ('וְ⁠שִׁבְעִ֖ים','vəshiⱱˊim'),
+                                   ('וְ⁠שִׁבְעִ֖ים','vəshiⱱˊīm'),
                                    ('מִ⁠זִּקְנֵ֣י','mizziqnēy'),
                                    ('יִשְׂרָאֵ֑ל','yisrāʼēl'),
                                    ('וְ⁠הִשְׁתַּחֲוִיתֶ֖ם','vəhishtaḩₐvītem')

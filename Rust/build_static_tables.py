@@ -7,6 +7,7 @@ from pathlib import Path
 VERSION_STR = 'v0.1.0'
 RUST_DIR = Path(__file__).parent
 HEBREW_TSV = RUST_DIR / '../sourceTables/Hebrew.tsv'
+QAMATS_TSV = RUST_DIR / '../sourceTables/HebrewQamatsQatan.tsv'
 GREEK_TSV = RUST_DIR / '../sourceTables/Greek.tsv'
 RUST_SOURCE = RUST_DIR / 'lib.src.rs'
 RUST_OUTPUT = RUST_DIR / 'src/lib.rs'
@@ -48,6 +49,14 @@ if __name__ == '__main__':
     
     hebrew_static = format_rust_rows(hebrew_rows)
     greek_static = format_rust_rows(greek_rows)
+
+    with QAMATS_TSV.open(encoding='utf-8') as word_table:
+        qamats_rows = list(csv.DictReader(word_table, delimiter='\t'))
+    qamats_static = '\n'.join(
+        '    HebrewQamatsRow { source: "' + row['hbo'] + '", qamats: &['
+        + ', '.join(str(int(index)) for index in row['qamats'].split(',')) + '] },'
+        for row in qamats_rows
+    )
     
     with open(RUST_SOURCE, 'r', encoding='utf-8') as f:
         template = f.read()
@@ -65,6 +74,15 @@ pub static HEBREW_TABLE: &[StaticRow] = &[
 
 pub static GREEK_TABLE: &[StaticRow] = &[
 {greek_static}
+];
+
+struct HebrewQamatsRow {{
+    source: &'static str,
+    qamats: &'static [usize],
+}}
+
+static HEBREW_QAMATS_QATAN_WORDS: &[HebrewQamatsRow] = &[
+{qamats_static}
 ];
 ''')
 

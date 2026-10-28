@@ -6,6 +6,7 @@ hbo	Meta	en	optionalComment
 בְּ		bə	# Shva is before dagesh -- ACTUALLY IT'S THE WWW UNICODE STANDARD ORDER !!!
 בַּ		ba	# Patah is before dagesh
 בָּ		bā	# Qamats is before dagesh
+בׇּ		bo	# Qamats qatan before dagesh
 בֶּ		be	# Segol is before dagesh
 בֵּ		bē	# Tsere is before dagesh
 בִּ		bi	# Hiriq is before dagesh
@@ -16,6 +17,7 @@ hbo	Meta	en	optionalComment
 גְּ		ggə	# Shva is before dagesh
 גַּ		gga	# Patah is before dagesh
 גָּ		ggā	# Qamats is before dagesh
+גׇּ		ggo	# Qamats qatan before dagesh
 גֶּ		gge	# Segol is before dagesh
 גֵּ		ggē	# Tsere is before dagesh
 גִּ		ggi	# Hiriq is before dagesh
@@ -28,6 +30,7 @@ hbo	Meta	en	optionalComment
 דַּ		dda	# Patah is before dagesh
 דֲּ		dda	# Hataf Patah is before dagesh
 דָּ		ddā	# Qamats is before dagesh
+דׇּ		ddo	# Qamats qatan before dagesh
 דֱּ		dde	# Hataf segol is before dagesh
 דֵּ		ddē	# Tsere is before dagesh
 דִּ		ddi	# Hiriq is before dagesh
@@ -38,12 +41,17 @@ hbo	Meta	en	optionalComment
 וֹ		ō	# Vav with Holam
 וֺ		vō	# Vav with Holam Haser(=consonant+vowel)
 וּ		ū
+וַּ		vva	# Patah before dagesh (e.g. Bavvai)
+וַּ		vva	# Same consonantal vav with the points in the other order
 וָּ		vvā	# Qamats is before dagesh
+וׇּ		vvo	# Qamats qatan before dagesh
+וׇּ		vvo	# Consonantal vav with qamats qatan after dagesh
 וִּ		vvi	# Hiriq is before dagesh
 וֺּ		vvō	# With dagesh then holam, it's a consonant
 ז	Zayin	z
 זּ	Zayin	zz
 זָּ		zzā	# Qamats is before dagesh
+זׇּ		zzo	# Qamats qatan before dagesh
 זֵּ		zzē	# Tsere is before dagesh
 זִּ		zzi	# Hiriq is before dagesh
 ח	Het	ḩ
@@ -51,10 +59,12 @@ hbo	Meta	en	optionalComment
 ט	Tet	ţ
 טּ	Tet	ţţ
 טָּ		ţţā	# Qamats is before dagesh
+טׇּ		ţţo	# Qamats qatan before dagesh
 טִּ		ţţi	# Hiriq is before dagesh
 י	Yod	y
 יּ	Yod	yy
 יָּ		yyā	# Qamats is before dagesh
+יׇּ		yyo	# Qamats qatan before dagesh
 יֵּ		yyē	# Tsere is before dagesh
 יִּ		yyi	# Hiriq is before dagesh
 כ	Kaf	k
@@ -62,11 +72,13 @@ hbo	Meta	en	optionalComment
 כְּ		kkə	# Shva is before dagesh
 כַּ		kka	# Patah is before dagesh
 כָּ		kkā	# Qamats is before dagesh
+כׇּ		kko	# Qamats qatan before dagesh
 כֶּ		kke	# Segol is before dagesh
 כִּ		kki	# Hiriq is before dagesh
 כִּי		kkī	# Hiriq is before dagesh before YOD
 כִּיּ		kkīyy	# Hiriq is before dagesh before YOD before dagesh
 כִּיָּ		kkīyyā	# Hiriq is before dagesh before YOD qamats dagesh
+כִּיׇּ		kkīyyo	# Qamats qatan before dagesh
 כֹּ		kko	# Holam is before dagesh
 ך	KafFinal	k
 ךּ	KafFinalDagesh	ⱪ	# Test k with hook rather than kk which looks bad at end of words
@@ -76,6 +88,7 @@ hbo	Meta	en	optionalComment
 לְּ		llə	# Shva is before dagesh
 לַּ		lla	# Patah is before dagesh
 לָּ		llā	# Qamats is before dagesh
+לׇּ		llo	# Qamats qatan before dagesh
 לֶּ		lle	# Segol is before dagesh
 לֵּ		llē	# Tsere is before dagesh
 לִּ		lli	# Hiriq is before dagesh
@@ -84,6 +97,7 @@ hbo	Meta	en	optionalComment
 מּ	Mem	mm
 מַּ		mma	# Patah is before dagesh
 מָּ		mmā	# Qamats is before dagesh
+מׇּ		mmo	# Qamats qatan before dagesh
 מֶּ		mme	# Segol is before dagesh
 מֵּ		mmē	# Tsere is before dagesh
 מִּ		mmi	# Hiriq is before dagesh
@@ -94,6 +108,7 @@ hbo	Meta	en	optionalComment
 נְּ		nnə	# Shva is before dagesh
 נַּ		nna	# Patah is before dagesh
 נָּ		nnā	# Qamats is before dagesh
+נׇּ		nno	# Qamats qatan before dagesh
 נֶּ		nne	# Segol is before dagesh
 נִּ		nni	# Hiriq is before dagesh
 נֹּ		nno	# Holam is before dagesh
@@ -102,6 +117,7 @@ hbo	Meta	en	optionalComment
 סּ	Samekh	şş
 סְּ		şşə	# Shva is before dagesh
 סָּ		şşā	# Qamats is before dagesh
+סׇּ		şşo	# Qamats qatan before dagesh
 סִּ		şşi	# Hiriq is before dagesh
 ע	Ayin	ˊ	# Modifier letter accute accent U+02CA
 עשׁ		ˊosh	# The shin dot also acts as the holam
@@ -110,6 +126,7 @@ hbo	Meta	en	optionalComment
 פְּ		ppə	# Shva is before dagesh
 פַּ		ppa	# Patah is before dagesh
 פָּ		ppā	# Qamats is before dagesh
+פׇּ		ppo	# Qamats qatan before dagesh
 פֶּ		ppe	# Segol is before dagesh
 פִּ		ppi	# Hiriq is before dagesh
 ף	PeFinal	f
@@ -135,6 +152,7 @@ hbo	Meta	en	optionalComment
 שְׁ		šə	# Shva is before shin dot
 שַׁ		ša	# Patah is before shin dot
 שָׁ		šā	# Qamats is before shin dot
+שׇׁ		šo	# Qamats qatan with consonant points
 שֶׁ		še	# Segol is before shin dot
 שֵׁ		šē	# Tsere is before shin dot
 שִׁ		ši	# Hiriq is before shin dot
@@ -151,16 +169,19 @@ hbo	Meta	en	optionalComment
 שְׂ		sə	# Shva is before sin dot
 שַׂ		sa	# Patah is before sin dot
 שָׂ		sā	# Qamats is before sin dot
+שׇׂ		so	# Qamats qatan with consonant points
 שֶׂ		se	# Segol is before sin dot
 שֵׂ		sē	# Tsere is before sin dot
 שִׂ		si	# Hiriq is before sin dot
 שַּׂ		ssa	# Patah is before dagesh which is before sin dot
 שָּׂ		ssā	# Qamats is before dagesh which is before sin dot
+שׇּׂ		sso	# Qamats qatan before dagesh
 ת	Tav	t
 תּ	Tav	tt
 תְּ		ttə	# Shva is before dagesh
 תַּ		tta	# Patah is before dagesh
 תָּ		ttā	# Qamats is before dagesh
+תׇּ		tto	# Qamats qatan before dagesh
 תֶּ		tte	# Segol is before dagesh
 תֵּ		ttē	# Tsere is before dagesh
 תִּ		tti	# Hiriq is before dagesh
@@ -169,7 +190,7 @@ hbo	Meta	en	optionalComment
 ְ	Shva	ə
 ַ	Patah	a
 ָ	Qamats	ā
-ׇ	QamatsQatan	ō	# Testing (we want it different from holam)
+ׇ	QamatsQatan	o	# Short o; the following syllable-closing shewa is silent
 ֿ	Rafe
 ֶ	Segol	e
 ֲ	HatafPatah	ₐ

@@ -11,6 +11,7 @@ pub struct StaticRow {
 
 pub static HEBREW_TABLE: &[StaticRow] = &[
     StaticRow { source: "כִּיָּ", en: "kkīyyā" },
+    StaticRow { source: "כִּיׇּ", en: "kkīyyo" },
     StaticRow { source: "כִּיּ", en: "kkīyy" },
     StaticRow { source: "גּשׁ", en: "ggosh" },
     StaticRow { source: "כִּי", en: "kkī" },
@@ -21,9 +22,11 @@ pub static HEBREW_TABLE: &[StaticRow] = &[
     StaticRow { source: "בשֶׁ", en: "boše" },
     StaticRow { source: "שַּׂ", en: "ssa" },
     StaticRow { source: "שָּׂ", en: "ssā" },
+    StaticRow { source: "שׇּׂ", en: "sso" },
     StaticRow { source: "בְּ", en: "bə" },
     StaticRow { source: "בַּ", en: "ba" },
     StaticRow { source: "בָּ", en: "bā" },
+    StaticRow { source: "בׇּ", en: "bo" },
     StaticRow { source: "בֶּ", en: "be" },
     StaticRow { source: "בֵּ", en: "bē" },
     StaticRow { source: "בִּ", en: "bi" },
@@ -32,6 +35,7 @@ pub static HEBREW_TABLE: &[StaticRow] = &[
     StaticRow { source: "גְּ", en: "ggə" },
     StaticRow { source: "גַּ", en: "gga" },
     StaticRow { source: "גָּ", en: "ggā" },
+    StaticRow { source: "גׇּ", en: "ggo" },
     StaticRow { source: "גֶּ", en: "gge" },
     StaticRow { source: "גֵּ", en: "ggē" },
     StaticRow { source: "גִּ", en: "ggi" },
@@ -41,36 +45,47 @@ pub static HEBREW_TABLE: &[StaticRow] = &[
     StaticRow { source: "דַּ", en: "dda" },
     StaticRow { source: "דֲּ", en: "dda" },
     StaticRow { source: "דָּ", en: "ddā" },
+    StaticRow { source: "דׇּ", en: "ddo" },
     StaticRow { source: "דֱּ", en: "dde" },
     StaticRow { source: "דֵּ", en: "ddē" },
     StaticRow { source: "דִּ", en: "ddi" },
     StaticRow { source: "דֹּ", en: "ddo" },
+    StaticRow { source: "וַּ", en: "vva" },
+    StaticRow { source: "וַּ", en: "vva" },
     StaticRow { source: "וָּ", en: "vvā" },
+    StaticRow { source: "וׇּ", en: "vvo" },
+    StaticRow { source: "וׇּ", en: "vvo" },
     StaticRow { source: "וִּ", en: "vvi" },
     StaticRow { source: "וֺּ", en: "vvō" },
     StaticRow { source: "זָּ", en: "zzā" },
+    StaticRow { source: "זׇּ", en: "zzo" },
     StaticRow { source: "זֵּ", en: "zzē" },
     StaticRow { source: "זִּ", en: "zzi" },
     StaticRow { source: "טָּ", en: "ţţā" },
+    StaticRow { source: "טׇּ", en: "ţţo" },
     StaticRow { source: "טִּ", en: "ţţi" },
     StaticRow { source: "יָּ", en: "yyā" },
+    StaticRow { source: "יׇּ", en: "yyo" },
     StaticRow { source: "יֵּ", en: "yyē" },
     StaticRow { source: "יִּ", en: "yyi" },
     StaticRow { source: "כְּ", en: "kkə" },
     StaticRow { source: "כַּ", en: "kka" },
     StaticRow { source: "כָּ", en: "kkā" },
+    StaticRow { source: "כׇּ", en: "kko" },
     StaticRow { source: "כֶּ", en: "kke" },
     StaticRow { source: "כִּ", en: "kki" },
     StaticRow { source: "כֹּ", en: "kko" },
     StaticRow { source: "לְּ", en: "llə" },
     StaticRow { source: "לַּ", en: "lla" },
     StaticRow { source: "לָּ", en: "llā" },
+    StaticRow { source: "לׇּ", en: "llo" },
     StaticRow { source: "לֶּ", en: "lle" },
     StaticRow { source: "לֵּ", en: "llē" },
     StaticRow { source: "לִּ", en: "lli" },
     StaticRow { source: "לֻּ", en: "llu" },
     StaticRow { source: "מַּ", en: "mma" },
     StaticRow { source: "מָּ", en: "mmā" },
+    StaticRow { source: "מׇּ", en: "mmo" },
     StaticRow { source: "מֶּ", en: "mme" },
     StaticRow { source: "מֵּ", en: "mmē" },
     StaticRow { source: "מִּ", en: "mmi" },
@@ -78,16 +93,19 @@ pub static HEBREW_TABLE: &[StaticRow] = &[
     StaticRow { source: "נְּ", en: "nnə" },
     StaticRow { source: "נַּ", en: "nna" },
     StaticRow { source: "נָּ", en: "nnā" },
+    StaticRow { source: "נׇּ", en: "nno" },
     StaticRow { source: "נֶּ", en: "nne" },
     StaticRow { source: "נִּ", en: "nni" },
     StaticRow { source: "נֹּ", en: "nno" },
     StaticRow { source: "סְּ", en: "şşə" },
     StaticRow { source: "סָּ", en: "şşā" },
+    StaticRow { source: "סׇּ", en: "şşo" },
     StaticRow { source: "סִּ", en: "şşi" },
     StaticRow { source: "עשׁ", en: "ˊosh" },
     StaticRow { source: "פְּ", en: "ppə" },
     StaticRow { source: "פַּ", en: "ppa" },
     StaticRow { source: "פָּ", en: "ppā" },
+    StaticRow { source: "פׇּ", en: "ppo" },
     StaticRow { source: "פֶּ", en: "ppe" },
     StaticRow { source: "פִּ", en: "ppi" },
     StaticRow { source: "צַּ", en: "ʦʦa" },
@@ -101,6 +119,7 @@ pub static HEBREW_TABLE: &[StaticRow] = &[
     StaticRow { source: "שְׁ", en: "šə" },
     StaticRow { source: "שַׁ", en: "ša" },
     StaticRow { source: "שָׁ", en: "šā" },
+    StaticRow { source: "שׇׁ", en: "šo" },
     StaticRow { source: "שֶׁ", en: "še" },
     StaticRow { source: "שֵׁ", en: "šē" },
     StaticRow { source: "שִׁ", en: "ši" },
@@ -110,12 +129,14 @@ pub static HEBREW_TABLE: &[StaticRow] = &[
     StaticRow { source: "שְׂ", en: "sə" },
     StaticRow { source: "שַׂ", en: "sa" },
     StaticRow { source: "שָׂ", en: "sā" },
+    StaticRow { source: "שׇׂ", en: "so" },
     StaticRow { source: "שֶׂ", en: "se" },
     StaticRow { source: "שֵׂ", en: "sē" },
     StaticRow { source: "שִׂ", en: "si" },
     StaticRow { source: "תְּ", en: "ttə" },
     StaticRow { source: "תַּ", en: "tta" },
     StaticRow { source: "תָּ", en: "ttā" },
+    StaticRow { source: "תׇּ", en: "tto" },
     StaticRow { source: "תֶּ", en: "tte" },
     StaticRow { source: "תֵּ", en: "ttē" },
     StaticRow { source: "תִּ", en: "tti" },
@@ -183,7 +204,7 @@ pub static HEBREW_TABLE: &[StaticRow] = &[
     StaticRow { source: "ְ", en: "ə" },
     StaticRow { source: "ַ", en: "a" },
     StaticRow { source: "ָ", en: "ā" },
-    StaticRow { source: "ׇ", en: "ō" },
+    StaticRow { source: "ׇ", en: "o" },
     StaticRow { source: "ֿ", en: "" },
     StaticRow { source: "ֶ", en: "e" },
     StaticRow { source: "ֲ", en: "ₐ" },
@@ -502,6 +523,57 @@ pub static GREEK_TABLE: &[StaticRow] = &[
     StaticRow { source: "᾽", en: "" },
 ];
 
+struct HebrewQamatsRow {
+    source: &'static str,
+    qamats: &'static [usize],
+}
+
+static HEBREW_QAMATS_QATAN_WORDS: &[HebrewQamatsRow] = &[
+    HebrewQamatsRow { source: "אָזְנִי", qamats: &[0] },
+    HebrewQamatsRow { source: "אָסְנַפַּר", qamats: &[0] },
+    HebrewQamatsRow { source: "אָרְנָן", qamats: &[0] },
+    HebrewQamatsRow { source: "בָּצְקַת", qamats: &[0] },
+    HebrewQamatsRow { source: "בָּצְרָה", qamats: &[0] },
+    HebrewQamatsRow { source: "בָּשְׂמַת", qamats: &[0] },
+    HebrewQamatsRow { source: "גָּלְיַת", qamats: &[0] },
+    HebrewQamatsRow { source: "דָּפְקָה", qamats: &[0] },
+    HebrewQamatsRow { source: "וָפְסִי", qamats: &[0] },
+    HebrewQamatsRow { source: "חָגְלָה", qamats: &[0] },
+    HebrewQamatsRow { source: "חָפְנִי", qamats: &[0] },
+    HebrewQamatsRow { source: "חָפְרַע", qamats: &[0] },
+    HebrewQamatsRow { source: "חָרְמָה", qamats: &[0] },
+    HebrewQamatsRow { source: "יְכָלְיָה", qamats: &[0] },
+    HebrewQamatsRow { source: "יְכָנְיָה", qamats: &[0] },
+    HebrewQamatsRow { source: "יָגְבְּהָה", qamats: &[0] },
+    HebrewQamatsRow { source: "יָגְלִי", qamats: &[0] },
+    HebrewQamatsRow { source: "יָטְבָה", qamats: &[0] },
+    HebrewQamatsRow { source: "יָטְבָתָה", qamats: &[0] },
+    HebrewQamatsRow { source: "יָקְדְעָם", qamats: &[0] },
+    HebrewQamatsRow { source: "יָקְטָן", qamats: &[0] },
+    HebrewQamatsRow { source: "יָקְמְעָם", qamats: &[0] },
+    HebrewQamatsRow { source: "יָקְנְעָם", qamats: &[0] },
+    HebrewQamatsRow { source: "יָקְשָׁן", qamats: &[0] },
+    HebrewQamatsRow { source: "יָקְתְאֵל", qamats: &[0] },
+    HebrewQamatsRow { source: "יָרְקְעָם", qamats: &[0] },
+    HebrewQamatsRow { source: "יָרָבְעָם", qamats: &[1] },
+    HebrewQamatsRow { source: "יָשְׁבְּקָשָׁה", qamats: &[0] },
+    HebrewQamatsRow { source: "יָשָׁבְעָם", qamats: &[1] },
+    HebrewQamatsRow { source: "כָּל", qamats: &[0] },
+    HebrewQamatsRow { source: "כָּנְיָהוּ", qamats: &[0] },
+    HebrewQamatsRow { source: "מָרְדְּכַי", qamats: &[0] },
+    HebrewQamatsRow { source: "נָעֳמִי", qamats: &[0] },
+    HebrewQamatsRow { source: "עָכְרָן", qamats: &[0] },
+    HebrewQamatsRow { source: "עָמְרִי", qamats: &[0] },
+    HebrewQamatsRow { source: "עָפְרָה", qamats: &[0] },
+    HebrewQamatsRow { source: "עָתְנִי", qamats: &[0] },
+    HebrewQamatsRow { source: "עָתְנִיאֵל", qamats: &[0] },
+    HebrewQamatsRow { source: "צְלָפְחָד", qamats: &[0] },
+    HebrewQamatsRow { source: "צָרְעִי", qamats: &[0] },
+    HebrewQamatsRow { source: "צָרְעָה", qamats: &[0] },
+    HebrewQamatsRow { source: "קָרְחִי", qamats: &[0] },
+    HebrewQamatsRow { source: "שָׁבְיָה", qamats: &[0] },
+];
+
 
 pub fn is_hebrew(c: char) -> bool {
     ('\u{0590}'..='\u{05FF}').contains(&c) || ('\u{FB1D}'..='\u{FB4F}').contains(&c)
@@ -509,6 +581,69 @@ pub fn is_hebrew(c: char) -> bool {
 
 pub fn is_greek(c: char) -> bool {
     ('\u{0370}'..='\u{03FF}').contains(&c) || ('\u{1F00}'..='\u{1FFF}').contains(&c)
+}
+
+fn is_hebrew_word_char(c: char) -> bool {
+    ('א'..='ת').contains(&c) || ('\u{0591}'..='\u{05BD}').contains(&c)
+        || ('\u{05BF}'..='\u{05C2}').contains(&c)
+        || matches!(c, '\u{05C4}' | '\u{05C5}' | '\u{05C7}' | '\u{2060}')
+}
+
+fn hebrew_word_key(word: &str) -> String {
+    // Ignore accents/meteg and point ordering for lexical lookup only.
+    let mut result = String::new();
+    let mut points = Vec::new();
+    for c in word.chars() {
+        if ('א'..='ת').contains(&c) {
+            points.sort_unstable();
+            result.extend(points.drain(..));
+            result.push(c);
+        } else if "ְֱֲֳִֵֶַָׇֹֺֻּׁׂ".contains(c) {
+            points.push(if c == 'ׇ' { 'ָ' } else { c });
+        }
+    }
+    points.sort_unstable();
+    result.extend(points);
+    result
+}
+
+fn mark_word_qamats_qatan(word: &str) -> String {
+    if !word.contains('ָ') {
+        return word.to_string();
+    }
+    let key = hebrew_word_key(word);
+    let Some(row) = HEBREW_QAMATS_QATAN_WORDS.iter().find(|row| row.source == key) else {
+        return word.to_string();
+    };
+    let mut qamats_index = 0;
+    word.chars().map(|c| {
+        if matches!(c, 'ָ' | 'ׇ') {
+            let marked = if row.qamats.contains(&qamats_index) { 'ׇ' } else { c };
+            qamats_index += 1;
+            marked
+        } else {
+            c
+        }
+    }).collect()
+}
+
+fn mark_hebrew_qamats_qatan(input: &str) -> String {
+    // A qamats before shewa can also be long a (e.g. Darius). Infer short o
+    // only for attested whole words from the shared table. Keep all other
+    // vowels, accents, word joiners, and surrounding text unchanged.
+    let mut result = String::with_capacity(input.len());
+    let mut word = String::new();
+    for c in input.chars() {
+        if is_hebrew_word_char(c) {
+            word.push(c);
+        } else {
+            result.push_str(&mark_word_qamats_qatan(&word));
+            word.clear();
+            result.push(c);
+        }
+    }
+    result.push_str(&mark_word_qamats_qatan(&word));
+    result
 }
 
 pub fn transliterate_hebrew(input: &str, capitalise_hebrew: bool) -> String {
@@ -525,7 +660,9 @@ pub fn transliterate_hebrew(input: &str, capitalise_hebrew: bool) -> String {
     let hebrew_input = &input[first_hebrew_index..past_hebrew_index];
 
     // Transliterate Hebrew letters to English
-    let mut result = hebrew_input.to_string();
+    // Remove non-phonemic marks before matching combinations such as hiriq + yod.
+    let mut result: String = mark_hebrew_qamats_qatan(hebrew_input).chars()
+        .filter(|&c| !('\u{0591}'..='\u{05AF}').contains(&c) && c != 'ֽ').collect();
     for row in HEBREW_TABLE {
         result = result.replace(row.source, row.en);
     }
@@ -816,6 +953,31 @@ mod tests {
     use super::*;
 
     #[test]
+    fn test_shared_hebrew_regressions() {
+        for line in include_str!("../../tests/hebrew_regressions.tsv").lines().skip(1) {
+            let fields: Vec<&str> = line.split('\t').collect();
+            assert_eq!(fields.len(), 3, "Invalid regression row: {line}");
+            assert_eq!(transliterate_hebrew(fields[0], false), fields[1], "{}", fields[0]);
+            assert_eq!(transliterate_hebrew(fields[0], true), fields[2], "{}", fields[0]);
+        }
+    }
+
+    #[test]
+    fn test_qamats_lexical_table() {
+        let mut keys = std::collections::HashSet::new();
+        for row in HEBREW_QAMATS_QATAN_WORDS {
+            assert!(keys.insert(row.source), "Duplicate lexical key: {}", row.source);
+            assert_eq!(hebrew_word_key(row.source), row.source);
+            let vowel_count = row.source.chars().filter(|&c| c == 'ָ').count();
+            assert!(row.qamats.iter().all(|&index| index < vowel_count));
+            let marked = mark_hebrew_qamats_qatan(row.source);
+            assert!(marked.contains('ׇ'));
+            assert_eq!(mark_hebrew_qamats_qatan(&marked), marked);
+            assert_eq!(transliterate_hebrew(row.source, false), transliterate_hebrew(&marked, false));
+        }
+    }
+
+    #[test]
     fn test_some_hebrew_words() {
         assert_eq!(transliterate_hebrew("חַגַּי", true), "Ḩaggay");
         assert_eq!(transliterate_hebrew("דָּרְיָוֶשׁ", true), "Dārəyāvesh");
@@ -844,7 +1006,7 @@ mod tests {
     fn test_micah_6_8_html() {
         // The full verse that triggered a UTF-8 boundary panic in OpenBibleData.
         let hebrew = "הִגִּ֥יד לְ⁠ךָ֛ אָדָ֖ם מַה־טּ֑וֹב וּ⁠מָֽה־יְהוָ֞ה דּוֹרֵ֣שׁ מִמְּ⁠ךָ֗ כִּ֣י אִם־עֲשׂ֤וֹת מִשְׁפָּט֙ וְ⁠אַ֣הֲבַת חֶ֔סֶד וְ⁠הַצְנֵ֥עַ לֶ֖כֶת עִם־אֱלֹהֶֽי⁠ךָ׃פ";
-        let expected = "higgid lə⁠kā ʼādām mah-ţōⱱ ū⁠māh-yəhvāh dōrēsh mimmə⁠kā kiy ʼim-ˊₐsōt mishpāţ və⁠ʼahₐⱱat ḩeşed və⁠haʦnēˊa leket ˊim-ʼₑlohey⁠kā.◊";
+        let expected = "higgīd lə⁠kā ʼādām mah-ţōⱱ ū⁠māh-yəhvāh dōrēsh mimmə⁠kā kī ʼim-ˊₐsōt mishpāţ və⁠ʼahₐⱱat ḩeşed və⁠haʦnēˊa leket ˊim-ʼₑlohey⁠kā.◊";
         assert_eq!(transliterate_hebrew(hebrew, false), expected);
 
         let html = format!("<span class=\"UHB_trans\">{hebrew}</span>");
@@ -860,7 +1022,7 @@ mod tests {
             ("וְ⁠אֶל־מֹשֶׁ֨ה", "vəʼel-mosheh"),
             ("אֶל־יְהוָ֗ה", "ʼel-yəhvāh"),
             ("וְ⁠אַהֲרֹן֙", "vəʼahₐron"),
-            ("וְ⁠שִׁבְעִ֖ים", "vəshiⱱˊim"),
+            ("וְ⁠שִׁבְעִ֖ים", "vəshiⱱˊīm"),
             ("מִ⁠זִּקְנֵ֣י", "mizziqnēy"),
             ("יִשְׂרָאֵ֑ל", "yisrāʼēl"),
             ("וְ⁠הִשְׁתַּחֲוִיתֶ֖ם", "vəhishtaḩₐvītem"),
@@ -926,47 +1088,47 @@ mod tests {
 
     const EXPECTED_GEN_1_RESULT_WORDS: &[&str] = &[
         "Chapter", "1",
-        "1", "bərēʼshit", "bārāʼ", "ʼₑlohim", "ʼēt", "hashshāmayim", "vəʼēt", "hāʼāreʦ.",
-        "2", "vəhāʼāreʦ", "hāyətāh", "tohū", "vāⱱohū", "vəḩoshek", "ˊal-pənēy", "təhōm", "vərūaḩ", "ʼₑlohim", "məraḩefet", "ˊal-pənēy", "hammāyim.",
-        "3", "vayyoʼmer", "ʼₑlohim", "yəhiy", "ʼōr", "vayhī-ʼōr.",
-        "4", "vayyarʼ", "ʼₑlohim", "ʼet-hāʼōr", "kī-ţōⱱ", "vayyaⱱdēl", "ʼₑlohim", "bēyn", "hāʼōr", "ūⱱēyn", "haḩoshek.",
-        "5", "vayyiqrāʼ", "ʼₑlohim", "lāʼōr", "yōm", "vəlaḩoshek", "qārāʼ", "lāyəlāh", "vayhī-ˊereⱱ", "vayhī-ⱱoqer", "yōm", "ʼeḩād.", "f",
+        "1", "bərēʼshīt", "bārāʼ", "ʼₑlohīm", "ʼēt", "hashshāmayim", "vəʼēt", "hāʼāreʦ.",
+        "2", "vəhāʼāreʦ", "hāyətāh", "tohū", "vāⱱohū", "vəḩoshek", "ˊal-pənēy", "təhōm", "vərūaḩ", "ʼₑlohīm", "məraḩefet", "ˊal-pənēy", "hammāyim.",
+        "3", "vayyoʼmer", "ʼₑlohīm", "yəhī", "ʼōr", "vayhī-ʼōr.",
+        "4", "vayyarʼ", "ʼₑlohīm", "ʼet-hāʼōr", "kī-ţōⱱ", "vayyaⱱdēl", "ʼₑlohīm", "bēyn", "hāʼōr", "ūⱱēyn", "haḩoshek.",
+        "5", "vayyiqrāʼ", "ʼₑlohīm", "lāʼōr", "yōm", "vəlaḩoshek", "qārāʼ", "lāyəlāh", "vayhī-ˊereⱱ", "vayhī-ⱱoqer", "yōm", "ʼeḩād.", "f",
 
-        "6", "vayyoʼmer", "ʼₑlohim", "yəhiy", "rāqiyˊa", "bətōk", "hammāyim", "vīhiy", "maⱱdil", "bēyn", "mayim", "lāmāyim.",
-        "7", "vayyaˊas", "ʼₑlohīm", "ʼet-hārāqīˊa", "vayyaⱱdēl", "bēyn", "hammayim", "ʼₐsher", "mittaḩat", "lārāqiyˊa", "ūⱱēyn", "hammayim", "ʼₐsher", "mēˊal", "lārāqiyˊa", "vayhī-kēn.",
-        "8", "vayyiqrāʼ", "ʼₑlohim", "lārāqiyˊa", "shāmāyim", "vayhī-ˊereⱱ", "vayhī-ⱱoqer", "yōm", "shēniy.", "f",
+        "6", "vayyoʼmer", "ʼₑlohīm", "yəhī", "rāqīˊa", "bətōk", "hammāyim", "vīhī", "maⱱdīl", "bēyn", "mayim", "lāmāyim.",
+        "7", "vayyaˊas", "ʼₑlohīm", "ʼet-hārāqīˊa", "vayyaⱱdēl", "bēyn", "hammayim", "ʼₐsher", "mittaḩat", "lārāqīˊa", "ūⱱēyn", "hammayim", "ʼₐsher", "mēˊal", "lārāqīˊa", "vayhī-kēn.",
+        "8", "vayyiqrāʼ", "ʼₑlohīm", "lārāqīˊa", "shāmāyim", "vayhī-ˊereⱱ", "vayhī-ⱱoqer", "yōm", "shēnī.", "f",
 
-        "9", "vayyoʼmer", "ʼₑlohim", "yiqqāvū", "hammayim", "mittaḩat", "hashshāmayim", "ʼel-māqōm", "ʼeḩād", "vətērāʼeh", "hayyabāshāh", "vayhī-kēn.",
-        "10", "vayyiqrāʼ", "ʼₑlohim", "layyabāshāh", "ʼereʦ", "ūləmiqvēh", "hammayim", "qārāʼ", "yammim", "vayyarʼ", "ʼₑlohim", "kī-ţōⱱ.",
-        "11", "vayyoʼmer", "ʼₑlohim", "tadshēʼ", "hāʼāreʦ", "desheʼ", "ˊēseⱱ", "mazriyˊa", "zeraˊ", "ˊēʦ", "pəriy", "ˊoseh", "pərī", "ləmīnō", "ʼₐsher", "zarˊō-ⱱō", "ˊal-hāʼāreʦ", "vayhī-kēn.",
-        "12", "vattōʦēʼ", "hāʼāreʦ", "desheʼ", "ˊēseⱱ", "mazriyˊa", "zeraˊ", "ləmīnēhū", "vəˊēʦ", "ˊoseh-pəriy", "", "ʼₐsher", "zarˊō-ⱱō", "ləmīnēhū", "vayyarʼ", "ʼₑlohim", "kī-ţōⱱ.",
-        "13", "vayhī-ˊereⱱ", "vayhī-ⱱoqer", "yōm", "shəlīshiy.", "f",
+        "9", "vayyoʼmer", "ʼₑlohīm", "yiqqāvū", "hammayim", "mittaḩat", "hashshāmayim", "ʼel-māqōm", "ʼeḩād", "vətērāʼeh", "hayyabāshāh", "vayhī-kēn.",
+        "10", "vayyiqrāʼ", "ʼₑlohīm", "layyabāshāh", "ʼereʦ", "ūləmiqvēh", "hammayim", "qārāʼ", "yammīm", "vayyarʼ", "ʼₑlohīm", "kī-ţōⱱ.",
+        "11", "vayyoʼmer", "ʼₑlohīm", "tadshēʼ", "hāʼāreʦ", "desheʼ", "ˊēseⱱ", "mazrīˊa", "zeraˊ", "ˊēʦ", "pərī", "ˊoseh", "pərī", "ləmīnō", "ʼₐsher", "zarˊō-ⱱō", "ˊal-hāʼāreʦ", "vayhī-kēn.",
+        "12", "vattōʦēʼ", "hāʼāreʦ", "desheʼ", "ˊēseⱱ", "mazrīˊa", "zeraˊ", "ləmīnēhū", "vəˊēʦ", "ˊoseh-pərī", "", "ʼₐsher", "zarˊō-ⱱō", "ləmīnēhū", "vayyarʼ", "ʼₑlohīm", "kī-ţōⱱ.",
+        "13", "vayhī-ˊereⱱ", "vayhī-ⱱoqer", "yōm", "shəlīshī.", "f",
 
-        "14", "vayyoʼmer", "ʼₑlohim", "yəhiy", "məʼorot", "birqiyˊa", "hashshāmayim", "ləhaⱱdil", "bēyn", "hayyōm", "ūⱱēyn", "hallāyəlāh", "vəhāyū", "ləʼotot", "ūləmōˊₐdim", "ūləyāmim", "vəshānim.",
-        "15", "vəhāyū", "limʼōrot", "birqiyˊa", "hashshāmayim", "ləhāʼir", "ˊal-hāʼāreʦ", "vayhī-kēn.",
-        "16", "vayyaˊas", "ʼₑlohim", "ʼet-shənēy", "hamməʼorot", "haggədolim", "ʼet-hammāʼōr", "haggādol", "ləmemshelet", "hayyōm",
-                "vəʼet-hammāʼōr", "haqqāţon", "ləmemshelet", "hallaylāh", "vəʼēt", "hakkōkāⱱim.",
-        "17", "vayyittēn", "ʼotām", "ʼₑlohim", "birqiyˊa", "hashshāmāyim", "ləhāʼir", "ˊal-hāʼāreʦ.",
-        "18", "vəlimshol", "bayyōm", "ūⱱallaylāh", "ūlₐhaⱱdil", "bēyn", "hāʼōr", "ūⱱēyn", "haḩoshek", "vayyarʼ", "ʼₑlohim", "kī-ţōⱱ.",
-        "19", "vayhī-ˊereⱱ", "vayhī-ⱱoqer", "yōm", "rəⱱīˊiy.", "f",
+        "14", "vayyoʼmer", "ʼₑlohīm", "yəhī", "məʼorot", "birqīˊa", "hashshāmayim", "ləhaⱱdīl", "bēyn", "hayyōm", "ūⱱēyn", "hallāyəlāh", "vəhāyū", "ləʼotot", "ūləmōˊₐdīm", "ūləyāmīm", "vəshānīm.",
+        "15", "vəhāyū", "limʼōrot", "birqīˊa", "hashshāmayim", "ləhāʼīr", "ˊal-hāʼāreʦ", "vayhī-kēn.",
+        "16", "vayyaˊas", "ʼₑlohīm", "ʼet-shənēy", "hamməʼorot", "haggədolīm", "ʼet-hammāʼōr", "haggādol", "ləmemshelet", "hayyōm",
+                "vəʼet-hammāʼōr", "haqqāţon", "ləmemshelet", "hallaylāh", "vəʼēt", "hakkōkāⱱīm.",
+        "17", "vayyittēn", "ʼotām", "ʼₑlohīm", "birqīˊa", "hashshāmāyim", "ləhāʼīr", "ˊal-hāʼāreʦ.",
+        "18", "vəlimshol", "bayyōm", "ūⱱallaylāh", "ūlₐhaⱱdīl", "bēyn", "hāʼōr", "ūⱱēyn", "haḩoshek", "vayyarʼ", "ʼₑlohīm", "kī-ţōⱱ.",
+        "19", "vayhī-ˊereⱱ", "vayhī-ⱱoqer", "yōm", "rəⱱīˊī.", "f",
 
-        "20", "vayyoʼmer", "ʼₑlohim", "yishrəʦū", "hammayim", "shereʦ", "nefesh", "ḩayyāh", "vəˊōf", "yəˊōfēf", "ˊal-hāʼāreʦ", "ˊal-pənēy", "rəqiyˊa", "hashshāmāyim.",
-        "21", "vayyiⱱrāʼ", "ʼₑlohim", "ʼet-hattannīnim", "haggədolim",
-                "vəʼēt", "kāl-nefesh", "haḩayyāh", "hāromeset", "ʼₐsher", "shārəʦū", "hammayim", "ləminēhem", "vəʼēt", "kāl-ˊōf", "kānāf", "ləmīnēhū", "vayyarʼ", "ʼₑlohim", "kī-ţōⱱ.",
-        "22", "vayⱱārek", "ʼotām", "ʼₑlohim", "lēʼmor", "pərū", "ūrəⱱū", "ūmilʼū", "ʼet-hammayim", "bayyammim", "vəhāˊōf", "yireⱱ", "bāʼāreʦ.",
-        "23", "vayhī-ˊereⱱ", "vayhī-ⱱoqer", "yōm", "ḩₐmīshiy.", "f",
+        "20", "vayyoʼmer", "ʼₑlohīm", "yishrəʦū", "hammayim", "shereʦ", "nefesh", "ḩayyāh", "vəˊōf", "yəˊōfēf", "ˊal-hāʼāreʦ", "ˊal-pənēy", "rəqīˊa", "hashshāmāyim.",
+        "21", "vayyiⱱrāʼ", "ʼₑlohīm", "ʼet-hattannīnim", "haggədolīm",
+                "vəʼēt", "kol-nefesh", "haḩayyāh", "hāromeset", "ʼₐsher", "shārəʦū", "hammayim", "ləmīnēhem", "vəʼēt", "kol-ˊōf", "kānāf", "ləmīnēhū", "vayyarʼ", "ʼₑlohīm", "kī-ţōⱱ.",
+        "22", "vayⱱārek", "ʼotām", "ʼₑlohīm", "lēʼmor", "pərū", "ūrəⱱū", "ūmilʼū", "ʼet-hammayim", "bayyammīm", "vəhāˊōf", "yireⱱ", "bāʼāreʦ.",
+        "23", "vayhī-ˊereⱱ", "vayhī-ⱱoqer", "yōm", "ḩₐmīshī.", "f",
 
-        "24", "vayyoʼmer", "ʼₑlohim", "tōʦēʼ", "hāʼāreʦ", "nefesh", "ḩayyāh", "ləmīnāh", "bəhēmāh", "vāremes", "vəḩaytō-ʼereʦ", "ləmīnāh", "vayhī-kēn.",
-        "25", "vayyaˊas", "ʼₑlohīm", "ʼet-ḩayyat", "hāʼāreʦ", "ləmīnāh", "vəʼet-habhēmāh", "ləmīnāh", "vəʼēt", "kāl-remes", "hāʼₐdāmāh", "ləmīnēhū", "vayyarʼ", "ʼₑlohim", "kī-ţōⱱ.",
-        "26", "vayyoʼmer", "ʼₑlohim", "naˊₐseh", "ʼādām", "bəʦalmēnū", "kidmūtēnū", "vəyirdū", "ⱱidgat", "hayyām", "ūⱱəˊōf", "hashshāmayim", "ūⱱabhēmāh", "ūⱱəkāl-hāʼāreʦ", "ūⱱəkāl-hāremes", "hāromēs", "ˊal-hāʼāreʦ.",
-        "27", "vayyiⱱrāʼ", "ʼₑlohim", "ʼet-hāʼādām", "bəʦalmō", "bəʦelem", "ʼₑlohim", "bārāʼ", "ʼotō", "zākār", "ūnəqēⱱāh", "bārāʼ", "ʼotām.",
-        "28", "vayⱱārek", "ʼotām", "ʼₑlohīm", "vayyoʼmer", "lāhem", "ʼₑlohim", "pərū", "ūrəⱱū", "ūmilʼū", "ʼet-hāʼāreʦ",
+        "24", "vayyoʼmer", "ʼₑlohīm", "tōʦēʼ", "hāʼāreʦ", "nefesh", "ḩayyāh", "ləmīnāh", "bəhēmāh", "vāremes", "vəḩaytō-ʼereʦ", "ləmīnāh", "vayhī-kēn.",
+        "25", "vayyaˊas", "ʼₑlohīm", "ʼet-ḩayyat", "hāʼāreʦ", "ləmīnāh", "vəʼet-habhēmāh", "ləmīnāh", "vəʼēt", "kol-remes", "hāʼₐdāmāh", "ləmīnēhū", "vayyarʼ", "ʼₑlohīm", "kī-ţōⱱ.",
+        "26", "vayyoʼmer", "ʼₑlohīm", "naˊₐseh", "ʼādām", "bəʦalmēnū", "kidmūtēnū", "vəyirdū", "ⱱidgat", "hayyām", "ūⱱəˊōf", "hashshāmayim", "ūⱱabhēmāh", "ūⱱəkāl-hāʼāreʦ", "ūⱱəkāl-hāremes", "hāromēs", "ˊal-hāʼāreʦ.",
+        "27", "vayyiⱱrāʼ", "ʼₑlohīm", "ʼet-hāʼādām", "bəʦalmō", "bəʦelem", "ʼₑlohīm", "bārāʼ", "ʼotō", "zākār", "ūnəqēⱱāh", "bārāʼ", "ʼotām.",
+        "28", "vayⱱārek", "ʼotām", "ʼₑlohīm", "vayyoʼmer", "lāhem", "ʼₑlohīm", "pərū", "ūrəⱱū", "ūmilʼū", "ʼet-hāʼāreʦ",
                 "vəkiⱱshuhā", "ūrədū", "bidgat", "hayyām", "ūⱱəˊōf", "hashshāmayim", "ūⱱəkāl-ḩayyāh", "hāromeset", "ˊal-hāʼāreʦ.",
-        "29", "vayyoʼmer", "ʼₑlohim", "hinnēh", "nātattī", "lākem", "ʼet-kāl-ˊēseⱱ", "zorēˊa", "zeraˊ", "ʼₐsher", "ˊal-pənēy", "kāl-hāʼāreʦ",
-                "vəʼet-kāl-hāˊēʦ", "ʼₐsher-bō", "fərī-ˊēʦ", "zorēˊa", "zāraˊ", "lākem", "yihyeh", "ləʼākəlāh.",
-        "30", "ūləkāl-ḩayyat", "hāʼāreʦ", "ūləkāl-ˊōf", "hashshāmayim", "ūləkol", "rōmēs", "ˊal-hāʼāreʦ", "ʼₐsher-bō", "nefesh", "ḩayyāh", "ʼet-kāl-yereq", "ˊēseⱱ", "ləʼākəlāh", "vayhī-kēn.",
-        "31", "vayyarʼ", "ʼₑlohīm", "ʼet-kāl-ʼₐsher", "ˊāsāh", "vəhinnēh-ţōⱱ", "məʼod", "vayhī-ˊereⱱ", "vayhī-ⱱoqer", "yōm", "hashshishshiy.", "f",
-        "2:4", "ʼēlleh", "tōlədōt", "hashshāmayim", "vəhāʼāreʦ", "bəhibārəʼām", "bəyōm", "ˊₐsōt", "yəhvāh", "ʼₑlohim", "ʼereʦ", "vəshāmāyim.",
+        "29", "vayyoʼmer", "ʼₑlohīm", "hinnēh", "nātattī", "lākem", "ʼet-kol-ˊēseⱱ", "zorēˊa", "zeraˊ", "ʼₐsher", "ˊal-pənēy", "kāl-hāʼāreʦ",
+                "vəʼet-kol-hāˊēʦ", "ʼₐsher-bō", "fərī-ˊēʦ", "zorēˊa", "zāraˊ", "lākem", "yihyeh", "ləʼākəlāh.",
+        "30", "ūləkāl-ḩayyat", "hāʼāreʦ", "ūləkāl-ˊōf", "hashshāmayim", "ūləkol", "rōmēs", "ˊal-hāʼāreʦ", "ʼₐsher-bō", "nefesh", "ḩayyāh", "ʼet-kol-yereq", "ˊēseⱱ", "ləʼākəlāh", "vayhī-kēn.",
+        "31", "vayyarʼ", "ʼₑlohīm", "ʼet-kol-ʼₐsher", "ˊāsāh", "vəhinnēh-ţōⱱ", "məʼod", "vayhī-ˊereⱱ", "vayhī-ⱱoqer", "yōm", "hashshishshī.", "f",
+        "2:4", "ʼēlleh", "tōlədōt", "hashshāmayim", "vəhāʼāreʦ", "bəhibārəʼām", "bəyōm", "ˊₐsōt", "yəhvāh", "ʼₑlohīm", "ʼereʦ", "vəshāmāyim.",
         "6:8", "vənoaḩ", "māʦāʼ", "ḩēn", "bəˊēynēy", "yəhvāh.◊"
         ];
 
