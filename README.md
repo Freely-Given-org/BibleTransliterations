@@ -90,6 +90,10 @@ does not change the public APIs or introduce a new display style.
 Cantillation and meteg marks are removed before character-table matching,
 so they cannot interrupt vowel combinations such as hiriq + yod (`ִי` → `ī`).
 The consonantal vav in Bavvai (`בַּוַּי`) is also handled.
+Pointed pe with holam or qubuts is handled in either Unicode point order:
+`פֹּכֶרֶת` / `פֹּכֶרֶת` → `Pokeret` and `פֻּרָה` / `פֻּרָה` → `Purāh`.
+The dagesh belongs to the consonant and must not survive as a Hebrew mark
+after the vowel has been transliterated.
 
 This is conservative lexical disambiguation, not a complete Hebrew pronunciation
 analyser. Only listed whole word forms are inferred, including components
@@ -138,6 +142,36 @@ optional `--baseline-json` adds earlier outputs and change indicators; each
 baseline record must contain `line`, `source`, and `before` fields. The saved
 2026-10-28 trial checked 2,782 active Hebrew replacements and found 60 changed
 entries, including the two Bavvai/Bavai entries that previously failed in Python.
+
+### Rebuilding applications that use the Rust library
+
+Rust applications such as ScriptedBibleEditor embed this library and its tables
+in their executable. Rebuilding this library alone, or reinstalling its Python
+extension, does not update an existing editor executable. Rebuild the consuming
+application after changing the library or its data tables:
+
+```sh
+cargo build --release --manifest-path ../ScriptedBibleEditor/Rust/scripted_bible_editor/Cargo.toml
+```
+
+Any outer makefile must also make that executable depend on this crate's Rust
+sources, build script, table generator, Cargo manifest/lockfile, and
+`sourceTables/*.tsv` (including `HebrewQamatsQatan.tsv`). Otherwise Make can rerun
+the Bible-editing stage with an old executable without ever invoking Cargo.
+Cargo checks its dependency graph only when the build command actually runs.
+
+To check the executable actually used by the OET makefile, including loading
+the full current names table, run:
+
+```sh
+python3 tests/check_scripted_bible_editor.py \
+  --editor ../ScriptedBibleEditor/Rust/scripted_bible_editor/target/release/scripted_bible_editor \
+  --command-table ../OpenEnglishTranslation--OET/scripts/ScriptedOTUpdates/restoreNames.commandTable.tsv
+```
+
+This integration check uses temporary ESFM files for Nehemiah 3:18, Ezra 2:57,
+and Judges 7:10. It rejects leftover Hebrew diagnostics and verifies the five
+reported replacements. It does not regenerate or clear the OET output folders.
 
 ## Koine Greek
 

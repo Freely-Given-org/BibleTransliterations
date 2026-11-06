@@ -129,6 +129,10 @@ hbo	Meta	en	optionalComment
 פׇּ		ppo	# Qamats qatan before dagesh
 פֶּ		ppe	# Segol is before dagesh
 פִּ		ppi	# Hiriq is before dagesh
+פֹּ		ppo	# Holam before dagesh (e.g. Pokeret)
+פֹּ		ppo	# Same combination with dagesh before holam
+פֻּ		ppu	# Qubuts before dagesh (e.g. Purah)
+פֻּ		ppu	# Same combination with dagesh before qubuts
 ף	PeFinal	f
 ףּ	PeFinal	p
 צ	Tsadi	ʦ
