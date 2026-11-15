@@ -616,13 +616,13 @@ mod tests {
         "\\v", "15", "Elioud", "de", "egennaʸsen", "ton", "Eleazar,", "Eleazar", "de", "egennaʸsen", "ton", "Matthan,", "Matthan", "de", "egennaʸsen", "ton", "Yakōb,",
         "\\v", "16", "Yakōb", "de", "egennaʸsen", "ton", "Yōsaʸf", "ton", "andra", "Marias,", "ex", "haʸs", "egennaʸthaʸ", "Yaʸsous,", "ho", "legomenos", "Ⱪristos.",
         "\\v", "17", "¶Pasai", "oun", "hai", "geneai", "apo", "Abraʼam", "heōs", "Dawid", "geneai", "dekatessares,", "kai", "apo", "Dawid", "heōs", "taʸs", "metoikesias", "Babulōnos", "geneai", "dekatessares,", "kai", "apo", "taʸs", "metoikesias", "Babulōnos", "heōs", "tou", "Ⱪristou", "geneai", "dekatessares.",
-        "\\v", "18", "¶Tou", "de", "Yaʸsou", "Ⱪristou", "haʸ", "genesis", "houtōs", "aʸn:", "mnaʸsteutheisaʸs", "taʸs", "maʸtros", "autou", "Marias", "tōi", "Yōsaʸf,", "prin", "aʸ", "sunelthein", "autous,", "heurethaʸ", "en", "gastri", "eⱪousa", "ek", "Pneumatos", "Hagiou.",
-        "\\v", "19", "Yōsaʸf", "de", "ho", "anaʸr", "autaʸs,", "dikaios", "ōn", "kai", "maʸ", "thelōn", "autaʸn", "deigmatisai,", "eboulaʸthaʸ", "lathra", "apolusai", "autaʸn.",
-        "\\v", "20", "Tauta", "de", "autou", "enthumaʸthentos,", "idou,", "angelos", "Kuriou", "katʼ", "onar", "efanaʸ", "autōi", "legōn,", "“Yōsaʸf,", "huios", "Dawid,", "maʸ", "fobaʸthaʸs", "paralabein", "Mariam", "taʸn", "gunaika", "sou,", "to", "gar", "en", "autaʸ", "gennaʸthen", "ek", "Pneumatos", "estin", "Hagiou.",
+        "\\v", "18", "¶Tou", "de", "Yaʸsou", "Ⱪristou", "haʸ", "genesis", "houtōs", "aʸn:", "mnaʸsteutheisaʸs", "taʸs", "maʸtros", "autou", "Marias", "tōᵢ", "Yōsaʸf,", "prin", "aʸ", "sunelthein", "autous,", "heurethaʸ", "en", "gastri", "eⱪousa", "ek", "Pneumatos", "Hagiou.",
+        "\\v", "19", "Yōsaʸf", "de", "ho", "anaʸr", "autaʸs,", "dikaios", "ōn", "kai", "maʸ", "thelōn", "autaʸn", "deigmatisai,", "eboulaʸthaʸ", "lathraᵢ", "apolusai", "autaʸn.",
+        "\\v", "20", "Tauta", "de", "autou", "enthumaʸthentos,", "idou,", "angelos", "Kuriou", "katʼ", "onar", "efanaʸ", "autōᵢ", "legōn,", "“Yōsaʸf,", "huios", "Dawid,", "maʸ", "fobaʸthaᵢʸs", "paralabein", "Mariam", "taʸn", "gunaika", "sou,", "to", "gar", "en", "autaᵢʸ", "gennaʸthen", "ek", "Pneumatos", "estin", "Hagiou.",
         "\\v", "21", "Texetai", "de", "huion,", "kai", "kaleseis", "to", "onoma", "autou", "Yaʸsoun,", "autos", "gar", "sōsei", "ton", "laon", "autou", "apo", "tōn", "hamartiōn", "autōn.”",
-        "\\v", "22", "Touto", "de", "holon", "gegonen,", "hina", "plaʸrōthaʸ", "to", "ɽaʸthen", "hupo", "Kuriou", "dia", "tou", "profaʸtou", "legontos,",
+        "\\v", "22", "Touto", "de", "holon", "gegonen,", "hina", "plaʸrōthaᵢʸ", "to", "ɽaʸthen", "hupo", "Kuriou", "dia", "tou", "profaʸtou", "legontos,",
         "\\v", "23", "“Idou,", "haʸ", "parthenos", "en", "gastri", "hexei", "kai", "texetai", "huion,", "kai", "kalesousin", "to", "onoma", "autou", "Emmanouaʸl”,", "ho", "estin", "methermaʸneuomenon,", "“Methʼ", "haʸmōn", "ho", "Theos”.",
-        "\\v", "24", "Egertheis", "de", "ho", "Yōsaʸf", "apo", "tou", "hupnou,", "epoiaʸsen", "hōs", "prosetaxen", "autōi", "ho", "angelos", "Kuriou,", "kai", "parelaben", "taʸn", "gunaika", "autou,",
+        "\\v", "24", "Egertheis", "de", "ho", "Yōsaʸf", "apo", "tou", "hupnou,", "epoiaʸsen", "hōs", "prosetaxen", "autōᵢ", "ho", "angelos", "Kuriou,", "kai", "parelaben", "taʸn", "gunaika", "autou,",
         "\\v", "25", "kai", "ouk", "eginōsken", "autaʸn", "heōs", "hou", "eteken", "huion;", "kai", "ekalesen", "to", "onoma", "autou,", "Yaʸsoun."
     ];
 

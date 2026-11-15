@@ -7,7 +7,15 @@ x-grc-koine	Meta	en	optionalComment
 Ἁ		Ha	# with dasia
 Ἅ		Ha	# with dasia and oxia
 Ἃ		Ha	# with dasia and varia
-ᾍ		Hai	# with dasia and oxia and prosgegrammeni
+ᾍ		Haᵢ	# with dasia and oxia and prosgegrammeni
+ᾈ		Aᵢ	# with psili and prosgegrammeni
+ᾉ		Haᵢ	# with dasia and prosgegrammeni
+ᾊ		Aᵢ	# with psili and varia and prosgegrammeni
+ᾋ		Haᵢ	# with dasia and varia and prosgegrammeni
+ᾌ		Aᵢ	# with psili and oxia and prosgegrammeni
+ᾎ		Aᵢ	# with psili and perispomeni and prosgegrammeni
+ᾏ		Haᵢ	# with dasia and perispomeni and prosgegrammeni
+ᾼ		Aᵢ	# with prosgegrammeni
 Αα		Aʼa	# Ensure it's seen as two syllables -- not as long a
 Ἀα		Aʼa	# Ensure it's seen as two syllables -- not as long a
 α	alpha	a	# Can be short or long
@@ -15,23 +23,26 @@ x-grc-koine	Meta	en	optionalComment
 ὰ		a	# with varia
 ἀ		a	# with psili
 ᾶ		a	# with perispomeni
-ᾳ		a	# with ypogegrammeni
+ᾳ		aᵢ	# with ypogegrammeni
 ᾰ		a	# with vrachy
 ἄ		a	# with psili and oxia
 ἂ		a	# with psili and varia
 ἆ		a	# with psili and perispomeni
-ᾷ		a	# with perispomeni and ypogegrammeni
-ᾴ		a	# with oxia and ypogegrammeni
-ᾀ		a	# with psili and ypogegrammeni
-ᾄ		a	# with psili and oxia and ypogegrammeni
-ᾂ		a	# with psili and varia and ypogegrammeni
-ᾆ		a	# with psili and perispomeni and ypogegrammeni
+ᾷ		aᵢ	# with perispomeni and ypogegrammeni
+ᾴ		aᵢ	# with oxia and ypogegrammeni
+ᾀ		aᵢ	# with psili and ypogegrammeni
+ᾄ		aᵢ	# with psili and oxia and ypogegrammeni
+ᾂ		aᵢ	# with psili and varia and ypogegrammeni
+ᾆ		aᵢ	# with psili and perispomeni and ypogegrammeni
 ἁ		ha	# with dasia
 ἅ		ha	# with dasia and oxia
 ἃ		ha	# with dasia and varia
 ἇ		ha	# with dasia and perispomeni
-ᾁ		ha	# with dasia and ypogegrammeni
-ᾅ		ha	# with dasia and oxia and ypogegrammeni
+ᾁ		haᵢ	# with dasia and ypogegrammeni
+ᾅ		haᵢ	# with dasia and oxia and ypogegrammeni
+ᾃ		haᵢ	# with dasia and varia and ypogegrammeni
+ᾇ		haᵢ	# with dasia and perispomeni and ypogegrammeni
+ᾲ		aᵢ	# with varia and ypogegrammeni
 αα		aʼa	# Ensure it's seen as two syllables -- not as long a
 αά		aʼa	# Ensure it's seen as two syllables -- not as long a
 αὰ		aʼa	# Ensure it's seen as two syllables -- not as long a
@@ -68,12 +79,19 @@ x-grc-koine	Meta	en	optionalComment
 Ἦ		Aʸ	# with psili and perispomeni
 Ἤ		Aʸ	# with psili and oxia
 Ἢ		Aʸ	# with psili and varia
-ᾜ		Aʸ	# with psili and oxia and prosgegrammeni
+ᾜ		Aᵢʸ	# with psili and oxia and prosgegrammeni
 Ἡ		Haʸ	# with dasia
 Ἥ		Haʸ	# with dasia and oxia
 Ἣ		Haʸ	# with dasia and varia
 Ἧ		Haʸ	# with dasia and perispomeni
-ᾟ		Haʸ	# with dasia and perispomeni and prosgegrammeni
+ᾟ		Haᵢʸ	# with dasia and perispomeni and prosgegrammeni
+ᾘ		Aᵢʸ	# with psili and prosgegrammeni
+ᾙ		Haᵢʸ	# with dasia and prosgegrammeni
+ᾚ		Aᵢʸ	# with psili and varia and prosgegrammeni
+ᾛ		Haᵢʸ	# with dasia and varia and prosgegrammeni
+ᾝ		Haᵢʸ	# with dasia and oxia and prosgegrammeni
+ᾞ		Aᵢʸ	# with psili and perispomeni and prosgegrammeni
+ῌ		Aᵢʸ	# with prosgegrammeni
 η	eta	aʸ
 ή		aʸ
 ὴ		aʸ
@@ -82,18 +100,22 @@ x-grc-koine	Meta	en	optionalComment
 ἢ		aʸ
 ἠ		aʸ
 ἤ		aʸ
-ᾔ		aʸ
-ῃ		aʸ
-ᾐ		aʸ
-ῇ		aʸ
-ᾖ		aʸ
-ῄ		aʸ
+ᾔ		aᵢʸ	# with psili and oxia and ypogegrammeni
+ῃ		aᵢʸ	# with ypogegrammeni
+ᾐ		aᵢʸ	# with psili and ypogegrammeni
+ῇ		aᵢʸ	# with perispomeni and ypogegrammeni
+ᾖ		aᵢʸ	# with psili and perispomeni and ypogegrammeni
+ῄ		aᵢʸ	# with oxia and ypogegrammeni
 ἡ		haʸ
 ἧ		haʸ
-ᾗ		haʸ
+ᾗ		haᵢʸ	# with dasia and perispomeni and ypogegrammeni
 ἥ		haʸ
 ἣ		haʸ
-ᾑ		haʸ
+ᾑ		haᵢʸ	# with dasia and ypogegrammeni
+ᾒ		aᵢʸ	# with psili and varia and ypogegrammeni
+ᾓ		haᵢʸ	# with dasia and varia and ypogegrammeni
+ᾕ		haᵢʸ	# with dasia and oxia and ypogegrammeni
+ῂ		aᵢʸ	# with varia and ypogegrammeni
 Θ	THETA	Th
 θ	theta	th
 Ι	IOTA	I	# Can be short or long
@@ -199,7 +221,15 @@ x-grc-koine	Meta	en	optionalComment
 Ὥ		Hō	# with dasia and oxia
 Ὣ		Hō	# with dasia and varia
 Ὧ		Hō	# with dasia and perispomeni
-ᾯ		Hōi	# with dasia and perispomeni and prosgegrammeni
+ᾯ		Hōᵢ	# with dasia and perispomeni and prosgegrammeni
+ᾨ		Ōᵢ	# with psili and prosgegrammeni
+ᾩ		Hōᵢ	# with dasia and prosgegrammeni
+ᾪ		Ōᵢ	# with psili and varia and prosgegrammeni
+ᾫ		Hōᵢ	# with dasia and varia and prosgegrammeni
+ᾬ		Ōᵢ	# with psili and oxia and prosgegrammeni
+ᾭ		Hōᵢ	# with dasia and oxia and prosgegrammeni
+ᾮ		Ōᵢ	# with psili and perispomeni and prosgegrammeni
+ῼ		Ōᵢ	# with prosgegrammeni
 ω	omega	ō
 ώ		ō
 ὼ		ō
@@ -207,16 +237,22 @@ x-grc-koine	Meta	en	optionalComment
 ῶ		ō
 ὢ		ō
 ὤ		ō
-ῴ		ō	# with oxia and ypogegrammeni
-ᾠ		ō	# with psili and ypogegrammeni
+ῴ		ōᵢ	# with oxia and ypogegrammeni
+ᾠ		ōᵢ	# with psili and ypogegrammeni
 ὦ		ō	# with psili and perispomeni
-ᾤ		ō	# with psili and oxia and ypogegrammeni
-ῳ		ōi
-ῷ		ōi
+ᾤ		ōᵢ	# with psili and oxia and ypogegrammeni
+ᾦ		ōᵢ	# with psili and perispomeni and ypogegrammeni
+ῳ		ōᵢ	# with ypogegrammeni
+ῷ		ōᵢ	# with perispomeni and ypogegrammeni
 ὡ		hō
 ὥ		hō
 ὧ		hō
-ᾧ		hō
+ᾧ		hōᵢ	# with dasia and perispomeni and ypogegrammeni
+ᾡ		hōᵢ	# with dasia and ypogegrammeni
+ᾢ		ōᵢ	# with psili and varia and ypogegrammeni
+ᾣ		hōᵢ	# with dasia and varia and ypogegrammeni
+ᾥ		hōᵢ	# with dasia and oxia and ypogegrammeni
+ῲ		ōᵢ	# with varia and ypogegrammeni
 ;		?	# Greek question mark
 ·		;	# Middle dot
 ·		—	# Greek ano teleia
