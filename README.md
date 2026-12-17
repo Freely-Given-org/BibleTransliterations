@@ -1,5 +1,7 @@
 # Bible Transliterations
 
+[![Licence](https://img.shields.io/github/license/Freely-Given-org/BibleTransliterations?label=licence)](https://github.com/Freely-Given-org/BibleTransliterations/blob/main/LICENSE)
+
 **A modern-Unicode scheme for transliterating Biblical Hebrew and Koine Greek, aimed at non-academic, English-speaking users**
 
 As well as providing our recommended transliteration tables in various forms,
