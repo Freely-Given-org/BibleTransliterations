@@ -619,7 +619,7 @@ def fullDemo() -> None:
     """
     BibleOrgSysGlobals.introduceProgram( __name__, PROGRAM_NAME_VERSION, LAST_MODIFIED_DATE )
 
-    source_folderpath = Path( '../../Forked/bibletags-usfm/usfm/uhb/' )
+    source_folderpath = Path( '/mnt/SSDs/Programming/ExternalPrograms/bibletags-usfm/usfm/uhb/' )
     vPrint( 'Normal', DEBUGGING_THIS_MODULE, f"\nTesting {source_folderpath} in Hebrew…" )
     load_transliteration_table('Hebrew')
     for entry in source_folderpath.iterdir():
