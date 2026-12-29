@@ -20,6 +20,7 @@ def main():
         ('NEH', 3, 18, 'Bavvai Bavai', 'Bavvay Bavvay'),
         ('EZR', 2, 57, 'Pochereth Pokereth', 'Pokeret Pokeret'),
         ('JDG', 7, 10, 'Purah', 'Purāh'),
+        ('NUM', 26, 5, 'Pallu the_Palluite[s]', 'Pallūʼ the_Palluʼī'),
     )
     with tempfile.TemporaryDirectory(prefix='transliteration-editor-') as folder:
         root = Path(folder)
@@ -52,7 +53,7 @@ def main():
             if actual != text:
                 raise AssertionError(f'{book}: expected {text!r}, got {actual!r}')
     print('Editor integration passed: all names loaded without leftover Hebrew; '
-          'Bavvai/Bavai, Pochereth/Pokereth, and Purah replaced correctly.')
+          'Bavvai/Bavai, Pochereth/Pokereth, Purah, and Pallu/Palluite[s] replaced correctly.')
 
 
 if __name__ == '__main__':
