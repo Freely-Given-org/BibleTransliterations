@@ -12,3 +12,7 @@ dependencies = []
 [tool.maturin]
 # This tells maturin which features/bindings to use
 features = ["pyo3/extension-module"]
+
+[tool.uv]
+# Rebuild the extension module if the Rust code or the tables change (src/lib.rs is generated from lib.src.rs, so it is not listed).
+cache-keys = [{file = "pyproject.toml"}, {file = "Cargo.toml"}, {file = "build.rs"}, {file = "build_static_tables.py"}, {file = "lib.src.rs"}, {file = "../sourceTables/*.tsv"}]
