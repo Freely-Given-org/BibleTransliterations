@@ -79,19 +79,19 @@ x-grc-koine	Meta	en	optionalComment
 Ἦ		Aʸ	# with psili and perispomeni
 Ἤ		Aʸ	# with psili and oxia
 Ἢ		Aʸ	# with psili and varia
-ᾜ		Aᵢʸ	# with psili and oxia and prosgegrammeni
+ᾜ		Aʸᵢ	# with psili and oxia and prosgegrammeni
 Ἡ		Haʸ	# with dasia
 Ἥ		Haʸ	# with dasia and oxia
 Ἣ		Haʸ	# with dasia and varia
 Ἧ		Haʸ	# with dasia and perispomeni
-ᾟ		Haᵢʸ	# with dasia and perispomeni and prosgegrammeni
-ᾘ		Aᵢʸ	# with psili and prosgegrammeni
-ᾙ		Haᵢʸ	# with dasia and prosgegrammeni
-ᾚ		Aᵢʸ	# with psili and varia and prosgegrammeni
-ᾛ		Haᵢʸ	# with dasia and varia and prosgegrammeni
-ᾝ		Haᵢʸ	# with dasia and oxia and prosgegrammeni
-ᾞ		Aᵢʸ	# with psili and perispomeni and prosgegrammeni
-ῌ		Aᵢʸ	# with prosgegrammeni
+ᾟ		Haʸᵢ	# with dasia and perispomeni and prosgegrammeni
+ᾘ		Aʸᵢ	# with psili and prosgegrammeni
+ᾙ		Haʸᵢ	# with dasia and prosgegrammeni
+ᾚ		Aʸᵢ	# with psili and varia and prosgegrammeni
+ᾛ		Haʸᵢ	# with dasia and varia and prosgegrammeni
+ᾝ		Haʸᵢ	# with dasia and oxia and prosgegrammeni
+ᾞ		Aʸᵢ	# with psili and perispomeni and prosgegrammeni
+ῌ		Aʸᵢ	# with prosgegrammeni
 η	eta	aʸ
 ή		aʸ
 ὴ		aʸ
@@ -100,22 +100,22 @@ x-grc-koine	Meta	en	optionalComment
 ἢ		aʸ
 ἠ		aʸ
 ἤ		aʸ
-ᾔ		aᵢʸ	# with psili and oxia and ypogegrammeni
-ῃ		aᵢʸ	# with ypogegrammeni
-ᾐ		aᵢʸ	# with psili and ypogegrammeni
-ῇ		aᵢʸ	# with perispomeni and ypogegrammeni
-ᾖ		aᵢʸ	# with psili and perispomeni and ypogegrammeni
-ῄ		aᵢʸ	# with oxia and ypogegrammeni
+ᾔ		aʸᵢ	# with psili and oxia and ypogegrammeni
+ῃ		aʸᵢ	# with ypogegrammeni
+ᾐ		aʸᵢ	# with psili and ypogegrammeni
+ῇ		aʸᵢ	# with perispomeni and ypogegrammeni
+ᾖ		aʸᵢ	# with psili and perispomeni and ypogegrammeni
+ῄ		aʸᵢ	# with oxia and ypogegrammeni
 ἡ		haʸ
 ἧ		haʸ
-ᾗ		haᵢʸ	# with dasia and perispomeni and ypogegrammeni
+ᾗ		haʸᵢ	# with dasia and perispomeni and ypogegrammeni
 ἥ		haʸ
 ἣ		haʸ
-ᾑ		haᵢʸ	# with dasia and ypogegrammeni
-ᾒ		aᵢʸ	# with psili and varia and ypogegrammeni
-ᾓ		haᵢʸ	# with dasia and varia and ypogegrammeni
-ᾕ		haᵢʸ	# with dasia and oxia and ypogegrammeni
-ῂ		aᵢʸ	# with varia and ypogegrammeni
+ᾑ		haʸᵢ	# with dasia and ypogegrammeni
+ᾒ		aʸᵢ	# with psili and varia and ypogegrammeni
+ᾓ		haʸᵢ	# with dasia and varia and ypogegrammeni
+ᾕ		haʸᵢ	# with dasia and oxia and ypogegrammeni
+ῂ		aʸᵢ	# with varia and ypogegrammeni
 Θ	THETA	Th
 θ	theta	th
 Ι	IOTA	I	# Can be short or long
